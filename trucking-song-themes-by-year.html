@@ -10,12 +10,20 @@
   .wrap { max-width: 900px; margin: 0 auto; }
   svg { width: 100%; height: auto; display: block; }
   .note { font-size: 12px; color: #6b6b6b; margin-top: 8px; }
+  .wrap { position: relative; }
+  .dot { cursor: pointer; }
+  .dot:hover .mark, .dot.active .mark { fill: #c0392b; }
+  #tip { position: absolute; pointer-events: none; background: #1a1a1a; color: #fff;
+         font-size: 13px; line-height: 1.35; padding: 6px 9px; border-radius: 4px;
+         white-space: nowrap; opacity: 0; transition: opacity .1s; z-index: 2; }
+  #tip.show { opacity: 1; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <svg id="chart" role="img" aria-label="Trucking Song Themes by Year on the Country Top 40"></svg>
-  <p class="note">Songs that reached the Billboard Hot Country Singles Top 40, 1963&ndash;1988. A song can appear under more than one theme. Hover a dot to see the song.</p>
+  <div id="tip"></div>
+  <p class="note">Songs that reached the Billboard Hot Country Singles Top 40, 1963&ndash;1988. A song can appear under more than one theme. Hover over or tap a dot to see the song.</p>
 </div>
 <script>
 const rows = [
@@ -115,11 +123,41 @@ lanes.forEach((l, i) => {
   svg.append(el("line", { x1: left, x2: right, y1: cy, y2: cy, stroke: "#e6e6e6" }));
   svg.append(el("text", { x: 10, y: cy, dy: "0.35em", fill: "#1a1a1a" }, l.t));
   placeRow(l.rs).forEach(({ r, x }) => {
-    const c = el("circle", { cx: x, cy, r: 5, fill: "#1a1a1a" });
-    c.append(el("title", {}, `${r.song} (${r.artist}, ${r.year})`));
-    svg.append(c);
+    const g = el("g", { class: "dot", tabindex: 0 });
+    g.append(el("circle", { class: "mark", cx: x, cy, r: 5, fill: "#1a1a1a" }));
+    g.append(el("circle", { cx: x, cy, r: 9, fill: "transparent" })); // larger target for mouse and touch
+    g.dataset.label = `${r.song}\n${r.artist}, ${r.year}`;
+    svg.append(g);
   });
 });
+
+// Custom tooltip: works on hover, tap and keyboard focus.
+const tip = document.getElementById("tip");
+const wrap = document.querySelector(".wrap");
+let active = null;
+const show = g => {
+  if (active) active.classList.remove("active");
+  active = g; g.classList.add("active");
+  const [song, meta] = g.dataset.label.split("\n");
+  tip.innerHTML = "";
+  const b = document.createElement("strong"); b.textContent = song;
+  tip.append(b, document.createElement("br"), meta);
+  const dot = g.firstChild.getBoundingClientRect(), box = wrap.getBoundingClientRect();
+  tip.classList.add("show");
+  let left = dot.left - box.left + dot.width / 2 - tip.offsetWidth / 2;
+  left = Math.max(0, Math.min(left, box.width - tip.offsetWidth));
+  tip.style.left = left + "px";
+  tip.style.top = (dot.top - box.top - tip.offsetHeight - 8) + "px";
+};
+const hide = () => { tip.classList.remove("show"); if (active) active.classList.remove("active"); active = null; };
+svg.querySelectorAll(".dot").forEach(g => {
+  g.addEventListener("mouseenter", () => show(g));
+  g.addEventListener("mouseleave", hide);
+  g.addEventListener("focus", () => show(g));
+  g.addEventListener("blur", hide);
+  g.addEventListener("click", e => { e.stopPropagation(); active === g ? hide() : show(g); });
+});
+document.addEventListener("click", hide);
 </script>
 </body>
 </html>
