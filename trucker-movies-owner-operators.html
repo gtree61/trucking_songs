@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollywood’s truckers owned their rigs: 1970s trucker movies, owner-operators vs. Teamsters</title>
+<meta name="description" content="Fifteen trucker films and TV shows from 1971–1980: who owned the truck, and whether the hero would likely have been under a Teamster contract.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #F6F3EC;
+    --ink: #1C1A17;
+    --ink-2: #3D3830;
+    --muted: #6B655B;
+    --rule: #D8D2C4;
+    --accent: #A8460F;
+    --chip-gray-bg: #E7E3DA;
+    --chip-gray-fg: #3D3830;
+    --chip-orange-bg: #F3D9C8;
+    --chip-orange-fg: #7A3009;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 64px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Archivo Black', sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .dek {
+    margin: 0;
+    max-width: 860px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .head { display: flex; flex-direction: column; gap: 14px; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .stat {
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat.dark { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .stat .num { font-family: 'Archivo Black', sans-serif; font-size: 44px; line-height: 1; }
+  .stat .num.accent { color: var(--accent); }
+  .stat .num.muted { color: var(--muted); }
+  .stat .label { font-size: 15px; line-height: 1.4; }
+
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    min-width: 820px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  caption {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  th, td {
+    border-bottom: 1px solid var(--rule);
+    padding: 12px;
+    vertical-align: top;
+    text-align: left;
+  }
+  thead th {
+    border-bottom: 2px solid var(--ink);
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+  tbody th, td.year { font-weight: 600; }
+  .fmt { font-weight: 400; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .rating { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+  .chip {
+    font-weight: 600;
+    font-size: 12.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--chip-gray-bg);
+    color: var(--chip-gray-fg);
+  }
+  .chip.no { background: var(--chip-orange-bg); color: var(--chip-orange-fg); }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4A453D;
+    max-width: 1000px;
+  }
+  .notes p { margin: 0; }
+  .notes strong { color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 36px 20px 40px; gap: 24px; }
+    .stats { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .stat .num { font-size: 36px; }
+    .dek { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="kicker">The trucker on screen, 1971–1980</div>
+    <h1>Hollywood’s truckers owned their rigs. Almost none would have carried a union card.</h1>
+    <p class="dek">Most real long-haul drivers in the 1970s were Teamster employees of regulated carriers. The screen trucker was a lone owner-operator hauling freelance, exempt or outright illegal loads, and usually one step ahead of the repo man.</p>
+  </header>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat dark">
+      <div class="num">12 of 15</div>
+      <div class="label">heroes own their truck or work as independents</div>
+    </div>
+    <div class="stat">
+      <div class="num accent">0 of 15</div>
+      <div class="label">heroes are union company drivers, the typical real trucker of the era</div>
+    </div>
+    <div class="stat">
+      <div class="num muted">3 of 15</div>
+      <div class="label">never say who owns the truck</div>
+    </div>
+  </section>
+
+  <div class="table-scroll">
+    <table>
+      <caption>1970s trucker films and TV shows: who owned the truck, and whether the hero was likely under a Teamster contract</caption>
+      <thead>
+        <tr>
+          <th scope="col" style="width: 8%">Year</th>
+          <th scope="col" style="width: 20%">Title</th>
+          <th scope="col" style="width: 21%">Trucker hero</th>
+          <th scope="col" style="width: 22%">Owner-operator or employee?</th>
+          <th scope="col" style="width: 29%">Likely under a Teamster contract?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="year">1971</td>
+          <th scope="row">Duel <span class="fmt">(TV movie)</span></th>
+          <td>The unseen tanker driver, as villain</td>
+          <td class="muted">Never shown</td>
+          <td><div class="rating"><span class="chip">Can’t tell</span><span class="muted">The driver is never seen</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1974–76</td>
+          <th scope="row">Movin’ On <span class="fmt">(NBC series)</span></th>
+          <td>Sonny Pruitt and Will Chandler</td>
+          <td>Owner-operator: Sonny borrowed to buy his rig</td>
+          <td><div class="rating"><span class="chip">Possible</span><span class="muted">Only if leased to a union carrier; the show rarely says</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1975</td>
+          <th scope="row">White Line Fever</th>
+          <td>Carrol Jo Hummer (Jan-Michael Vincent)</td>
+          <td>Owner-operator: buys a used truck on credit</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">Fights crooked shippers on his own</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1977</td>
+          <th scope="row">Smokey and the Bandit</th>
+          <td>Cledus “Snowman” Snow (Jerry Reed)</td>
+          <td>Independent, hired for one run</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">The load is bootleg Coors</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1977</td>
+          <th scope="row">Breaker! Breaker!</th>
+          <td>J.D. Dawes (Chuck Norris)</td>
+          <td>Drives his own big rig (implied)</td>
+          <td><div class="rating"><span class="chip">Can’t tell</span><span class="muted">The film never addresses it</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1977</td>
+          <th scope="row">The Great Smokey Roadblock</th>
+          <td>Elegant John (Henry Fonda)</td>
+          <td>Owner-operator: steals back his repossessed rig</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">An outlaw run in a repossessed truck</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1977</td>
+          <th scope="row">Citizens Band</th>
+          <td>Chrome Angel, a bigamist trucker (Charles Napier)</td>
+          <td class="muted">Not established</td>
+          <td><div class="rating"><span class="chip">Can’t tell</span><span class="muted">The film is about the CB craze, not the job</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1978</td>
+          <th scope="row">Convoy</th>
+          <td>Martin “Rubber Duck” Penwald (Kris Kristofferson)</td>
+          <td>Independent trucker</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">Leads a protest, not a strike</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1978</td>
+          <th scope="row">High-Ballin’</th>
+          <td>Rane and Duke (Peter Fonda, Jerry Reed)</td>
+          <td>Independents</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">Fighting a syndicate to stay independent</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1978</td>
+          <th scope="row">Every Which Way But Loose</th>
+          <td>Philo Beddoe (Clint Eastwood)</td>
+          <td class="muted">Not established</td>
+          <td><div class="rating"><span class="chip">Can’t tell</span><span class="muted">The job is backdrop to the brawling</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1978</td>
+          <th scope="row">Steel Cowboy <span class="fmt">(TV movie)</span></th>
+          <td>An owner-operator (James Brolin)</td>
+          <td>Owner-operator: struggling to pay the note on his rig</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">Debt drives the plot, not a contract</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1979</td>
+          <th scope="row">Flatbed Annie &amp; Sweetiepie <span class="fmt">(TV movie)</span></th>
+          <td>Two women truckers</td>
+          <td>Owner-operators, dodging the repo man</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">Truck debt again</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1979–81</td>
+          <th scope="row">B.J. and the Bear <span class="fmt">(NBC series)</span></th>
+          <td>B.J. McKay (Greg Evigan)</td>
+          <td>Independent owner-operator</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">Takes odd loads week to week</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1980</td>
+          <th scope="row">Smokey and the Bandit II</th>
+          <td>Snowman again (Jerry Reed)</td>
+          <td>Independent, hired for one run</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">The load is an elephant</span></div></td>
+        </tr>
+        <tr>
+          <td class="year">1980</td>
+          <th scope="row">Coast to Coast</th>
+          <td>Charlie Callahan (Robert Blake)</td>
+          <td>Owner-operator, behind on his truck payments</td>
+          <td><div class="rating"><span class="chip no">Very unlikely</span><span class="muted">Running from a creditor’s repo man</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="notes">
+    <p><strong>How to read the last column:</strong> no film states whether its hero carries a Teamster card, so this is a judgment call. In the 1970s, union contracts covered many owner-operators who leased themselves to union carriers hauling regulated freight. These heroes freelance, haul exempt or illegal loads, or fight the carriers themselves: the kind of trucker least likely to be covered.</p>
+    <p>Ownership details are from AFI, IMDb and published synopses; some are implied rather than stated on screen.</p>
+  </footer>
+</main>
+</body>
+</html>
